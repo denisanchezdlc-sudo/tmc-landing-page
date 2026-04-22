@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tu Manual de Ceremonias | TMC</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* =========================================
+           PALETA DE COLORES Y TIPOGRAFÍA
+           ========================================= */
+        :root {
+            --bg-dark: #0f172a;      
+            --bg-card: #1e293b;
+            --text-light: #f8fafc;   
+            --cta-color: #f97316;    
+            --cta-hover: #ea580c;    
+            --accent: #38bdf8;       
+            --border-color: #334155;
+            --bonus-color: #10b981; /* Verde esmeralda para resaltar los regalos */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--bg-dark); color: var(--text-light); font-family: 'Roboto', sans-serif; line-height: 1.6; }
+        h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; line-height: 1.2; }
+
+        /* =========================================
+           TOP BAR Y LOGO
+           ========================================= */
+        .top-bar {
+            width: 100%;
+            padding: 20px 0;
+            display: flex;
+            justify-content: center;
+            border-bottom: 1px solid var(--border-color);
+            background-color: #0b1120;
+        }
+
+        .logo-tmc {
+            max-height: 80px; /* Tamaño ideal para el logo */
+            object-fit: contain;
+        }
+
+        /* =========================================
+           HERO SECTION (Ajustada al nicho TMC)
+           ========================================= */
+        .hero-section {
+            display: flex; flex-direction: column; align-items: center; text-align: center;
+            padding: 50px 20px; max-width: 900px; margin: 0 auto;
+        }
+        .pre-headline { color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; margin-bottom: 15px; }
+        .main-headline { font-size: 2.8rem; font-weight: 900; margin-bottom: 20px; text-wrap: balance; }
+        .main-headline span { color: var(--cta-color); }
+        .sub-headline { font-size: 1.1rem; color: #cbd5e1; margin-bottom: 35px; max-width: 750px; }
+
+        .vsl-container {
+            width: 100%; max-width: 750px; margin-bottom: 40px; background-color: #000;
+            border-radius: 12px; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+            border: 2px solid #1e293b; position: relative; padding-bottom: 56.25%; height: 0;
+        }
+        .vsl-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+
+        .btn-cta {
+            background-color: var(--cta-color); color: #ffffff; font-family: 'Montserrat', sans-serif;
+            font-weight: 800; font-size: 1.3rem; text-decoration: none; padding: 22px 50px;
+            border-radius: 8px; text-transform: uppercase; letter-spacing: 1px; border: none; cursor: pointer;
+            box-shadow: 0 10px 25px rgba(249, 115, 22, 0.4); transition: all 0.3s ease; animation: pulse 2s infinite;
+            display: inline-block;
+        }
+        .btn-cta:hover { background-color: var(--cta-hover); transform: translateY(-3px); box-shadow: 0 15px 35px rgba(249, 115, 22, 0.6); }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+        
+        /* =========================================
+           ZONA DE MÓDULOS Y BONOS
+           ========================================= */
+        .modules-section {
+            padding: 80px 20px;
+            background-color: #0b1120;
+        }
+
+        .section-title {
+            text-align: center; font-size: 2.2rem; margin-bottom: 50px;
+        }
+
+        .modules-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .module-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .module-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        /* Tarjeta Principal (El Manual) */
+        .main-product {
+            grid-column: 1 / -1; /* Ocupa todo el ancho */
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+            border: 2px solid var(--accent);
+        }
+
+        .module-icon { font-size: 3rem; margin-bottom: 15px; }
+        .main-product .module-icon { font-size: 5rem; margin-bottom: 0; }
+        
+        .module-title { font-size: 1.4rem; font-weight: 800; margin-bottom: 10px; color: #fff; }
+        .module-desc { color: #94a3b8; font-size: 0.95rem; }
+
+        /* Estilo especial para los bonos */
+        .bonus-badge {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: var(--bonus-color);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 15px;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .main-product { flex-direction: column; text-align: center; }
+            .main-headline { font-size: 2.2rem; }
+        }
+
+        /* =========================================
+           ZONA DE PRECIOS Y GARANTÍA
+           ========================================= */
+        .pricing-section {
+            padding: 80px 20px;
+            background-color: var(--bg-dark);
+            text-align: center;
+        }
+
+        .price-card {
+            background-color: var(--bg-card);
+            border: 2px solid var(--cta-color);
+            border-radius: 16px;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 50px 30px;
+            box-shadow: 0 15px 40px rgba(249, 115, 22, 0.15);
+            position: relative;
+        }
+
+        /* Etiqueta flotante para urgencia */
+        .price-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--cta-color);
+            color: white;
+            padding: 5px 20px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: #94a3b8;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .final-price {
+            font-size: 4.5rem;
+            font-weight: 900;
+            color: #ffffff;
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1;
+        }
+
+        .final-price span {
+            font-size: 1.5rem;
+            color: #cbd5e1;
+            font-weight: 500;
+        }
+
+        /* Caja de Garantía */
+        .guarantee-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            max-width: 650px;
+            margin: 50px auto 0;
+            background-color: rgba(255, 255, 255, 0.03);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px dashed #64748b;
+            text-align: left;
+        }
+
+        .guarantee-icon {
+            font-size: 4rem;
+        }
+
+        .guarantee-text h4 {
+            font-size: 1.3rem;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .guarantee-text p {
+            font-size: 0.95rem;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 768px) {
+            .guarantee-box { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="top-bar">
+        <img src="LOGO-TMC-CON-FONDO.png" alt="Tu Manual de Ceremonias" class="logo-tmc">
+    </header>
+
+    <section class="hero-section">
+        <div class="pre-headline">Programa Especializado</div>
+        
+        <h1 class="main-headline">
+            Conviértete en un Maestro de Ceremonias Inolvidable y <span>Domina Cualquier Escenario</span>
+        </h1>
+        
+        <p class="sub-headline">
+            El método definitivo paso a paso para animar eventos, proyectar autoridad escénica y cautivar a tu audiencia desde el primer minuto, sin miedo ni bloqueos.
+        </p>
+
+        <div class="vsl-container">
+            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?controls=0&modestbranding=1&rel=0" title="Video de Ventas TMC" allowfullscreen></iframe>
+        </div>
+
+        <a href="https://pay.hotmart.com/D65473920B?offDiscount=TMC50" class="btn-cta">Sí, Quiero Acceder al Manual Ahora</a>
+        <p style="color: #94a3b8; font-size: 0.85rem; margin-top: 15px;">🔒 Pago 100% Seguro | Acceso Inmediato a los PDFs</p>
+    </section>
+
+    <section class="modules-section">
+        <h2 class="section-title">¿Qué Recibirás Exactamente Hoy?</h2>
+        
+        <div class="modules-grid">
+            
+            <div class="module-card main-product">
+                <div class="module-icon">📘</div>
+                <div>
+                    <div style="color: var(--accent); font-weight: 700; font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 5px; text-transform: uppercase;">Programa Central</div>
+                    <h3 class="module-title" style="font-size: 1.8rem;">Tu Manual de Ceremonias</h3>
+                    <p class="module-desc">La guía maestra en español con todos los protocolos, estructuras y secretos que usan los presentadores de élite. Aprenderás exactamente qué decir, cómo pararte y cómo estructurar la animación de cualquier tipo de evento para lucir como un experto indiscutible.</p>
+                </div>
+            </div>
+
+            <div class="module-card">
+                <div class="bonus-badge">Regalo #1</div>
+                <div class="module-icon">🎤</div>
+                <h3 class="module-title">Frases de Animación</h3>
+                <p class="module-desc">Un arsenal de frases probadas para romper el hielo, mantener la energía en lo más alto y rescatar cualquier momento de silencio incómodo. Nunca más te quedarás en blanco frente al público.</p>
+            </div>
+
+            <div class="module-card">
+                <div class="bonus-badge">Regalo #2</div>
+                <div class="module-icon">🗣️</div>
+                <h3 class="module-title">Voz Profesional</h3>
+                <p class="module-desc">Manual práctico de ejercicios vocales. Descubre cómo proyectar tu voz, mejorar tu dicción y conseguir ese tono profundo y seguro que capta la atención de inmediato, cuidando tus cuerdas vocales.</p>
+            </div>
+
+            <div class="module-card">
+                <div class="bonus-badge">Regalo #3</div>
+                <div class="module-icon">🎭</div>
+                <h3 class="module-title">Autoridad Escénica</h3>
+                <p class="module-desc">Gestión profesional del escenario. Aprende lenguaje corporal avanzado, cómo manejar imprevistos con elegancia y cómo posicionarte como la máxima autoridad de la sala desde que tomas el micrófono.</p>
+            </div>
+
+        </div>
+        
+        <div style="text-align: center; margin-top: 50px;">
+            <a href="https://pay.hotmart.com/D65473920B?offDiscount=TMC50" class="btn-cta">Quiero el Manual + Los 3 Bonos Gratis</a>
+        </div>
+    </section>
+
+    <section class="pricing-section" id="comprar">
+        <h2 class="section-title">Asegura Tu Acceso Hoy Mismo</h2>
+        
+        <div class="price-card">
+            <div class="price-badge">Oferta Especial</div>
+            <p style="color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px;">Manual TMC + 3 Bonos Exclusivos</p>
+            
+            <div class="original-price">Valor Normal: $97 USD</div>
+            <div class="final-price">$32<span>USD</span></div>
+            <p style="color: #cbd5e1; margin-bottom: 35px; font-size: 0.95rem; margin-top: 10px;">Pago único. Acceso inmediato de por vida.</p>
+            
+            <a href="https://pay.hotmart.com/D65473920B?offDiscount=TMC50" class="btn-cta" style="width: 100%; display: block; padding: 20px 10px;">Comprar Ahora</a>
+            
+            <div style="margin-top: 20px; color: #94a3b8; font-size: 0.8rem;">
+                Pagos procesados de forma segura por Hotmart®
+            </div>
+        </div>
+
+        <div class="guarantee-box">
+            <div class="guarantee-icon">🛡️</div>
+            <div class="guarantee-text">
+                <h4>Garantía Incondicional de 7 Días</h4>
+                <p>Tu inversión está 100% protegida por Hotmart. Si el Manual de Ceremonias y los bonos no cumplen con tus expectativas o sientes que no es lo que buscabas, puedes solicitar el reembolso completo de tus $32 USD dentro de los primeros 7 días. Sin preguntas, sin complicaciones.</p>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
